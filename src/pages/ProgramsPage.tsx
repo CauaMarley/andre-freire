@@ -6,14 +6,14 @@ const programsData = [
     id: "adults",
     title: "Adult & Teens Jiu-Jitsu",
     description: "Brazilian Jiu-Jitsu (BJJ) has gained a lot of attention in recent years, and it's pretty obvious why. Improve fitness, learn self-defense, and relieve stress.",
-    image: "https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/Captura-de-tela-2025-05-26-151512.png",
+    image: "/images/Adult & Teens Jiu-Jitsu.jpg",
     url: "/adult-e-teens-jiu-jitsu"
   },
   {
     id: "kids",
     title: "Kids Jiu-Jitsu",
     description: "Brazilian Jiu-Jitsu (BJJ) isn't just for adults. In fact, it's the perfect activity for kids! Build discipline, respect, and confidence.",
-    image: "https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/Captura-de-tela-2025-05-26-151641.png",
+    image: "/images/B55A3092.jpg",
     url: "/kids-jiu-jitsu"
   },
   {
@@ -34,7 +34,7 @@ const programsData = [
     id: "executive",
     title: "Executive Class",
     description: "Our 40+ Jiu-Jitsu Program is specifically designed for adults who want to stay active, build confidence, and improve their overall health in a safe environment.",
-    image: "https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/WhatsApp-Image-2024-03-13-at-7.05.32-PM-1-1333x1000-1-1024x768.jpeg",
+    image: "/images/Dan Bio Foto.jpeg",
     url: "/executiveclass"
   }
 ];

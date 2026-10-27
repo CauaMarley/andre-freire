@@ -65,11 +65,11 @@ export function ExecutiveClass() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
           >
-            <div className="relative rounded-2xl overflow-hidden border-l-4 border-red-600 shadow-[0_0_30px_rgba(220,38,38,0.15)]">
+            <div className="relative rounded-2xl overflow-hidden border-l-4 border-red-600 shadow-[0_0_30px_rgba(220,38,38,0.15)] bg-zinc-900">
               <img 
-                src="https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-24-at-14.11.48-281x300.webp"
-                alt="Executive Class Instructor"
-                className="w-full h-auto object-cover"
+                src="/images/Dan Bio Foto.jpeg"
+                alt="Executive Class Instructor - Professor Dan Modrzejewski"
+                className="w-full h-auto object-contain max-h-[650px] mx-auto"
               />
             </div>
           </motion.div>

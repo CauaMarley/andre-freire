@@ -7,7 +7,7 @@ export function SpecialOffers() {
       id: "womens",
       title: "CELEBRATE WOMEN´S",
       description: "Celebrate women at Carlson Gracie Tucson! We believe in the power and strength of every woman. To honor you, we are launching our exclusive Women Special. Come train jiu jitsu, learn essential self defense skills, and build unstoppable confidence on the mat. Join our amazing community of strong female warriors today. Discover your true potential and claim your offer!",
-      image: "https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2026/03/promocao-mulheres_.webp",
+      image: "/images/promocao-mulheres_.webp",
       buttonText: "Schedule Today",
     },
     {
@@ -28,7 +28,7 @@ export function SpecialOffers() {
       id: "free-gi",
       title: "Start your jiu jitsu journey today, and earn a free Gi.",
       description: "Take the first step towards transforming your life with Brazilian Jiu-Jitsu. Sign up for a membership today and we'll provide you with a high-quality, complimentary Gi to kickstart your training. Our expert instructors at Carlson Gracie Tucson are ready to guide you on your martial arts journey, helping you build strength, confidence, and discipline on and off the mat.",
-      image: "https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/Frame-1321314761.png",
+      image: "/images/WhatsApp-Image-2025-05-23-at-22.00.55-6-1.jpeg",
       buttonText: "Register Here",
     }
   ];
@@ -64,13 +64,12 @@ export function SpecialOffers() {
             transition={{ duration: 0.6 }}
             className={`flex flex-col lg:flex-row gap-10 items-center ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}
           >
-            <div className="w-full lg:w-1/2">
-              <div className="relative aspect-square md:aspect-[4/3] rounded-2xl overflow-hidden border-l-4 border-red-600 bg-zinc-900 shadow-[0_0_30px_rgba(220,38,38,0.15)] group">
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500 z-10" />
+            <div className="w-full lg:w-1/2 flex justify-center">
+              <div className="relative w-full max-w-lg rounded-2xl overflow-hidden border-l-4 border-red-600 bg-zinc-900 shadow-[0_0_30px_rgba(220,38,38,0.15)] group flex items-center justify-center">
                 <img
                   src={offer.image}
                   alt={offer.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className={`w-full h-auto max-h-[560px] ${offer.id === 'womens' ? 'object-contain' : 'object-cover aspect-square md:aspect-[4/3]'} group-hover:scale-105 transition-transform duration-700`}
                 />
               </div>
             </div>

@@ -83,8 +83,8 @@ export function AdultsTeensJiuJitsu() {
             className="order-1 lg:order-2 rounded-[3rem] overflow-hidden shadow-2xl w-full"
           >
             <img 
-              src="https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/WhatsApp-Image-2024-03-13-at-7.05.32-PM-1-1333x1000-1-1024x768.jpeg" 
-              alt="No Gi Jiu Jitsu" 
+              src="/images/teens Jiu-Jitsu.jpg" 
+              alt="No Gi Jiu Jitsu Teens" 
               loading="lazy"
               className="w-full h-auto object-cover"
             />
@@ -101,8 +101,8 @@ export function AdultsTeensJiuJitsu() {
             className="rounded-[3rem] overflow-hidden shadow-2xl w-full"
           >
             <img 
-              src="https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/IMG_1225.jpg" 
-              alt="Self Defense" 
+              src="/images/google.jpg" 
+              alt="Adults & Teens Jiu-Jitsu Achievement" 
               loading="lazy"
               className="w-full h-auto object-cover"
             />

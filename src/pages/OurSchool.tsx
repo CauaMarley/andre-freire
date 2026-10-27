@@ -49,12 +49,12 @@ export function OurSchool() {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="relative aspect-[4/3] rounded-xl overflow-hidden border-2 border-zinc-800 shadow-[0_0_30px_rgba(220,38,38,0.15)]"
+            className="relative rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(220,38,38,0.15)] flex items-center justify-center"
           >
             <img 
               src="https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/team_0143.jpg" 
               alt="Carlson Gracie Tucson Academy" 
-              className="w-full h-full object-cover"
+              className="w-full h-auto object-contain rounded-2xl block"
             />
           </motion.div>
         </div>
@@ -74,7 +74,7 @@ export function OurSchool() {
               While you may have many Jiu-Jitsu schools to choose from, we have no doubt that Carlson Gracie Tucson is in a league of its own. Don't believe us? Here's why:
             </p>
           </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-center">
             {[
               "https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/IMG_1225.jpg",
               "https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/SnapInsta.to_467954322_18470802808018850_5966120767544216934_n.jpg",
@@ -86,9 +86,13 @@ export function OurSchool() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="aspect-square rounded-xl overflow-hidden border border-zinc-800 shadow-xl bg-zinc-900 flex items-center justify-center p-4"
+                className="flex items-center justify-center rounded-2xl overflow-hidden group"
               >
-                <img src={src} alt="Feature" className="w-full h-full object-contain hover:scale-110 transition-transform duration-700" />
+                <img 
+                  src={src} 
+                  alt={`Feature ${idx + 1}`} 
+                  className="w-full h-auto max-h-[480px] object-cover rounded-2xl shadow-2xl group-hover:scale-105 transition-transform duration-500" 
+                />
               </motion.div>
             ))}
           </div>

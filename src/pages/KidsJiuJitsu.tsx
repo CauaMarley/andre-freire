@@ -85,7 +85,7 @@ export function KidsJiuJitsu() {
             className="order-1 lg:order-2 rounded-[3rem] overflow-hidden shadow-2xl w-full"
           >
             <img 
-              src="https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/team_0143.jpg" 
+              src="/images/ad kids 1.jpeg" 
               alt="Kids Jiu Jitsu Confidence" 
               loading="lazy"
               className="w-full h-auto object-cover"
@@ -104,16 +104,16 @@ export function KidsJiuJitsu() {
           >
             <div className="flex flex-col gap-4">
                <img 
-                 src="https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/SnapInsta.to_461792123_593041016497383_1239949289327373198_n.jpg" 
-                 alt="Kids Jiu Jitsu Respect" 
+                 src="/images/ads kids 2.jpeg" 
+                 alt="Kids Jiu Jitsu Team Spirit" 
                  loading="lazy"
-                 className="w-full h-auto rounded-3xl"
+                 className="w-full h-auto rounded-3xl object-cover"
                />
                <img 
                  src="https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/Frame-1321314747.png" 
-                 alt="Kids Jiu Jitsu Discipline" 
+                 alt="Carlson Gracie Kids Jiu Jitsu" 
                  loading="lazy"
-                 className="w-full h-auto rounded-3xl"
+                 className="w-full h-auto rounded-3xl object-contain bg-zinc-900/50 p-4"
                />
             </div>
           </motion.div>

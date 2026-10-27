@@ -88,8 +88,8 @@ export function WomensOnlyJiuJitsu() {
             className="rounded-[3rem] overflow-hidden shadow-2xl w-full sticky top-24"
           >
             <img 
-              src="https://lightcyan-jellyfish-205832.hostingersite.com/wp-content/uploads/2025/05/team_0143.jpg" 
-              alt="Women's Community" 
+              src="/images/WhatsApp Image 2026-10-23 at 14.53.44 (8).jpeg" 
+              alt="Women's Jiu-Jitsu Community" 
               loading="lazy"
               className="w-full h-auto object-cover"
             />
