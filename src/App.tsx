@@ -73,6 +73,7 @@ export default function App() {
             <Route path="/nathan-wright" element={<NathanWright />} />
             <Route path="/emery-fesler" element={<EmeryFesler />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/free-trial" element={<Contact />} />
             <Route path="/schedule" element={<Schedule />} />
             <Route path="/our-school" element={<OurSchool />} />
             <Route path="/instructors" element={<InstructorsPage />} />

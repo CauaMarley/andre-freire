@@ -180,7 +180,7 @@ export function Hero() {
                 className="flex items-center justify-center gap-4 w-full max-w-md mx-auto"
               >
                 <Link
-                  to="/free-trial"
+                  to="/contact"
                   className="px-6 py-3.5 lg:px-8 lg:py-4 bg-red-600 hover:bg-red-700 text-white font-heading font-black text-sm lg:text-base uppercase tracking-wider rounded-xl transition-all transform hover:scale-105 active:scale-95 shadow-xl shadow-red-600/30 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   Start Free Trial
@@ -252,7 +252,7 @@ export function Hero() {
           >
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-red-500" />
-              Free 7-Day Trial Pass
+              Free Trial Class
             </span>
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-red-500" />
@@ -408,7 +408,7 @@ export function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-sm mx-auto mb-6"
           >
             <Link
-              to="/free-trial"
+              to="/contact"
               className="w-full px-6 py-3.5 bg-red-600 hover:bg-red-700 text-white font-heading font-black text-base uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 cursor-pointer"
             >
               Start Free Trial
@@ -430,7 +430,7 @@ export function Hero() {
           >
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
-              Free 7-Day Trial
+              Free Trial Class
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
