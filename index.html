@@ -8,6 +8,10 @@
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://www.carlsongracietucson.com/" />
     <link rel="preload" as="image" href="/images/videohome-poster.jpg" fetchpriority="high" />
+    <!-- Fonts: loaded directly here (faster than importing them from the CSS file) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" />
     <link rel="preconnect" href="https://lightcyan-jellyfish-205832.hostingersite.com" crossorigin />
     <link rel="dns-prefetch" href="https://lightcyan-jellyfish-205832.hostingersite.com" />
     <link rel="preconnect" href="https://i.imgur.com" crossorigin />
@@ -64,6 +68,20 @@
           "telephone": "+1-520-849-5246",
           "email": "carlsongracietucson@gmail.com",
           "priceRange": "$$",
+          "sport": "Brazilian Jiu-Jitsu",
+          "areaServed": { "@type": "City", "name": "Tucson, Arizona" },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Brazilian Jiu-Jitsu Programs",
+            "itemListElement": [
+              { "@type": "Offer", "name": "Free Trial Class", "price": "0", "priceCurrency": "USD", "url": "https://www.carlsongracietucson.com/contact" },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kids Jiu-Jitsu (ages 3-13)", "url": "https://www.carlsongracietucson.com/kids-jiu-jitsu" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Adults & Teens Jiu-Jitsu (Gi and No Gi)", "url": "https://www.carlsongracietucson.com/adult-e-teens-jiu-jitsu" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Women Only Jiu-Jitsu", "url": "https://www.carlsongracietucson.com/womens-only" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Executive Class", "url": "https://www.carlsongracietucson.com/executiveclass" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Competition Team", "url": "https://www.carlsongracietucson.com/competition-jiu-jitsu" } }
+            ]
+          },
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "8822 East Broadway Blvd",
@@ -87,8 +105,20 @@
           "openingHoursSpecification": [
             {
               "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+              "dayOfWeek": ["Wednesday", "Friday"],
               "opens": "06:00",
+              "closes": "20:30"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday"],
+              "opens": "11:30",
+              "closes": "20:30"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Tuesday", "Thursday"],
+              "opens": "16:30",
               "closes": "20:30"
             },
             {

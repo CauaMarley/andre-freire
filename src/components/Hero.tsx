@@ -18,8 +18,18 @@ export function Hero() {
   const [isMuted, setIsMuted] = useState(true);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const [hasUserInteractedAudio, setHasUserInteractedAudio] = useState(false);
+  // The <video> is only created in the browser. The pre-rendered HTML shows the poster image,
+  // so visitors never download the wrong (desktop vs mobile) video before the page is ready.
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => setIsMounted(true), []);
 
   const videoUrl = useMediaUrl("hero_video");
+  // Optimized, lighter files for public visitors. A custom upload (data: URL from the editor) still wins.
+  const customVideo = videoUrl && videoUrl.startsWith("data:") ? videoUrl : null;
+  const desktopSrc = customVideo || "/videos/videohome.mp4";
+  const mobileSrc = customVideo || "/videos/hero-mobile.mp4";
+  // Remembers if the visitor paused on purpose, so scrolling back does not restart it.
+  const userPausedRef = useRef(false);
 
   // Dynamically track viewport to mount single optimized video pipeline
   useEffect(() => {
@@ -27,9 +37,29 @@ export function Hero() {
       setIsDesktop(window.innerWidth >= 768);
     };
 
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  // Pause the hero video while it is off screen. Saves CPU/GPU and keeps scrolling smooth on phones.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!userPausedRef.current && video.paused) {
+            video.play().catch(() => {});
+          }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [isMounted, isDesktop, desktopSrc, mobileSrc]);
 
   // Ensure autoplay compliance on mount for strict iOS Safari and Android Chrome policies
   useEffect(() => {
@@ -50,7 +80,7 @@ export function Hero() {
           video.play().catch(() => {});
         });
     }
-  }, [isDesktop, videoUrl]);
+  }, [isMounted, isDesktop, desktopSrc, mobileSrc]);
 
   // Toggle Play / Pause
   const togglePlay = () => {
@@ -58,9 +88,11 @@ export function Hero() {
     if (!video) return;
 
     if (isPlaying) {
+      userPausedRef.current = true;
       video.pause();
       setIsPlaying(false);
     } else {
+      userPausedRef.current = false;
       video.play().then(() => setIsPlaying(true)).catch(() => {});
     }
   };
@@ -97,10 +129,19 @@ export function Hero() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl shadow-red-950/30 border border-zinc-800 bg-black flex items-center justify-center group"
           >
-            {/* Native 16:9 Video Player */}
+            {/* Native 16:9 Video Player (poster image until the page is ready in the browser) */}
+            {!isMounted ? (
+              <img
+                src="/images/videohome-poster.jpg"
+                alt=""
+                aria-hidden="true"
+                fetchPriority="high"
+                className="absolute inset-0 w-full h-full object-contain md:object-cover bg-black opacity-90"
+              />
+            ) : (
             <video 
               ref={videoRef}
-              key={`desktop-${videoUrl}`}
+              key={`desktop-${desktopSrc}`}
               autoPlay 
               loop 
               muted 
@@ -112,11 +153,10 @@ export function Hero() {
                 isVideoLoaded ? "opacity-100" : "opacity-90"
               }`}
             >
-              <source src={videoUrl || "/videos/videohome.mp4"} type="video/mp4" />
-              <source src="/videos/videohome.mp4" type="video/mp4" />
-              <source src="/videohome.mp4" type="video/mp4" />
+              <source src={desktopSrc} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
+            )}
 
             {/* Cinematic dark overlay to ensure readability */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/65 pointer-events-none z-10" />
@@ -320,7 +360,7 @@ export function Hero() {
 
           {/* 
             Mobile Video Showcase:
-            Uses lightweight /videos/videohome-mobile.mp4 (5.5MB) in native 16:9 aspect-video
+            Uses lightweight /videos/hero-mobile.mp4 (about 3.7MB, 480p) in native 16:9 aspect-video
             to avoid full-screen distortion or cellular data throttling.
           */}
           <motion.div
@@ -330,9 +370,18 @@ export function Hero() {
             className="w-full mx-auto mb-6"
           >
             <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl shadow-red-950/20 border border-zinc-800 bg-black">
+              {!isMounted ? (
+                <img
+                  src="/images/videohome-poster.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  fetchPriority="high"
+                  className="w-full h-full object-contain bg-black"
+                />
+              ) : (
               <video 
                 ref={videoRef}
-                key={`mobile-${videoUrl}`}
+                key={`mobile-${mobileSrc}`}
                 autoPlay 
                 loop 
                 muted 
@@ -343,11 +392,11 @@ export function Hero() {
                 className="w-full h-full object-contain bg-black cursor-pointer"
                 onClick={togglePlay}
               >
+                <source src={mobileSrc} type="video/mp4" />
                 <source src="/videos/videohome-mobile.mp4" type="video/mp4" />
-                <source src={videoUrl || "/videos/videohome.mp4"} type="video/mp4" />
-                <source src="/videos/videohome.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
+              )}
 
               {/* Mobile Play / Pause Control */}
               <div className="absolute bottom-3 left-3 z-20 flex items-center gap-2">

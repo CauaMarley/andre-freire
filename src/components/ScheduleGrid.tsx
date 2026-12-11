@@ -6,7 +6,6 @@ const scheduleData = [
   {
     day: "Monday",
     classes: [
-      { time: "6:00 AM", name: "Adults & Teens", details: "All Levels (Gi)", tag: "" },
       { time: "11:30 AM", name: "Teens & Adults", details: "All Levels (Gi Class)", tag: "" },
       { time: "4:00 PM", name: "Baby Bulldogs", details: "3 - 4 Years Old (Gi)", tag: "" },
       { time: "4:30 PM", name: "Little Bulldogs", details: "4 - 7 Years Old (Gi)", tag: "" },
@@ -76,10 +75,10 @@ export function ScheduleGrid() {
           <AlertCircle className="w-8 h-8 shrink-0 mt-1 text-white" />
           <div>
             <h4 className="text-xl md:text-2xl font-bold uppercase tracking-wide mb-2 font-heading">
-              📣 Schedule Changes – Effective August 10th
+              📣 Schedule Update: Morning Classes
             </h4>
             <p className="text-red-50 leading-relaxed text-sm md:text-base font-medium">
-              Due to the end of summer and the reduced number of assistant coaches available, we will be making a few schedule adjustments to ensure the best possible training experience and maintain class quality. Thank you for your understanding and continued support!
+              The Monday 6:00 AM class is no longer on the schedule. Our 6:00 AM morning classes are now on Wednesday (Gi) and Friday (No Gi). Thank you for your understanding and continued support!
             </p>
           </div>
         </div>

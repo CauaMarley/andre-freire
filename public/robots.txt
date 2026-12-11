@@ -1,13 +1,48 @@
+# Carlson Gracie Tucson - all search engines and AI assistants are welcome
 User-agent: *
 Allow: /
+Disallow: /thankyou
 
+# Google
 User-agent: Googlebot
 Allow: /
 
-User-agent: Google-InspectionTool
+User-agent: Google-Extended
 Allow: /
 
-User-agent: AdsBot-Google
+# Bing / Microsoft Copilot
+User-agent: Bingbot
+Allow: /
+
+# OpenAI (ChatGPT)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic (Claude)
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# Apple
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://www.carlsongracietucson.com/sitemap.xml

@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ isSsrBuild }) => {
   return {
     plugins: [react(), tailwindcss()],
     resolve: {
@@ -13,7 +13,8 @@ export default defineConfig(() => {
     },
     build: {
       rollupOptions: {
-        output: {
+        // Vendor chunks only for the browser build (the build-time pre-render keeps packages external)
+        output: isSsrBuild ? {} : {
           manualChunks: {
             'vendor-react': ['react', 'react-dom', 'react-router-dom'],
             'vendor-motion': ['motion'],

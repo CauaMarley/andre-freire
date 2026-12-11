@@ -4,7 +4,9 @@
  */
 
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
+import { RouteMeta } from './components/RouteMeta';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
@@ -54,10 +56,13 @@ const ExecutiveClass = lazy(() => import('./pages/ExecutiveClass').then(module =
 const TermsOfService = lazy(() => import('./pages/TermsOfService').then(module => ({ default: module.TermsOfService })));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy').then(module => ({ default: module.PrivacyPolicy })));
 
+// The router (BrowserRouter in the browser, StaticRouter at build time) wraps <App /> in main.tsx / entry-server.tsx.
+// MotionConfig respects visitors who ask their device for reduced motion.
 export default function App() {
   return (
-    <Router>
+    <MotionConfig reducedMotion="user">
       <ScrollToTop />
+      <RouteMeta />
       <div className="bg-zinc-950 min-h-screen text-zinc-100 font-sans selection:bg-red-600/30 selection:text-white overflow-x-hidden">
         <Navbar />
         <Suspense fallback={<div className="min-h-screen bg-zinc-950 flex items-center justify-center"><div className="w-10 h-10 border-4 border-red-600 border-t-transparent rounded-full animate-spin"></div></div>}>
@@ -112,6 +117,6 @@ export default function App() {
           </svg>
         </Link>
       </div>
-    </Router>
+    </MotionConfig>
   );
 }

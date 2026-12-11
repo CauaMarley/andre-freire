@@ -13,7 +13,8 @@ export function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -46,7 +47,7 @@ export function Navbar() {
       <nav
         className={`fixed w-full z-40 transition-all duration-300 ${
           isScrolled
-            ? "bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800 top-0 py-2"
+            ? "bg-zinc-950/95 border-b border-zinc-800 top-0 py-2"
             : "bg-transparent md:top-[36px] top-0 py-4"
         }`}
       >

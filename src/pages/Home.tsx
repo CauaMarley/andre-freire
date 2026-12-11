@@ -17,7 +17,10 @@ const Blogs = lazy(() => import('../components/Blogs').then(m => ({ default: m.B
 export function Home() {
   return (
     <main>
-      <Hero />
+      {/* Own boundary: the hero picks its desktop or mobile layout in the browser */}
+      <Suspense fallback={null}>
+        <Hero />
+      </Suspense>
       <Testimonials />
       <IntroSection />
       <Programs />

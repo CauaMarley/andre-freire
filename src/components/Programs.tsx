@@ -6,14 +6,14 @@ const programs = [
     id: "kids",
     title: "Kids Jiu-Jitsu",
     description: "Brazilian Jiu-Jitsu (BJJ) isn't just for adults. In fact, it's the perfect activity for kids!",
-    image: "/images/B55A3092.jpg",
+    image: "/images/kids-program.jpg",
     url: "/kids-jiu-jitsu"
   },
   {
     id: "adults",
     title: "Adult & Teens Jiu-Jitsu",
     description: "Brazilian Jiu-Jitsu (BJJ) has gained a lot of attention in recent years, and it's pretty obvious why.",
-    image: "/images/Adult & Teens Jiu-Jitsu.jpg",
+    image: "/images/adults-teens-cover.jpg",
     url: "/adult-e-teens-jiu-jitsu"
   },
   {

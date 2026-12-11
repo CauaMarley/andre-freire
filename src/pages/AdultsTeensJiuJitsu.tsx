@@ -101,7 +101,7 @@ export function AdultsTeensJiuJitsu() {
             className="rounded-[3rem] overflow-hidden shadow-2xl w-full"
           >
             <img 
-              src="/images/google.jpg" 
+              src="/images/adults-competition.jpg" 
               alt="Adults & Teens Jiu-Jitsu Achievement" 
               loading="lazy"
               className="w-full h-auto object-cover"
